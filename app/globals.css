@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --forest: #2d6a4f;
+  --leaf: #74c69d;
+  --sunset: #f4a261;
+  --navy: #1b1b2f;
+  --cream: #fafaf7;
+  --ink: #1a1a2e;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--leaf);
+  color: var(--navy);
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--leaf); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--forest); }
+
+/* ---------- Decorative background utilities ---------- */
+
+/* Film grain / noise overlay */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+}
+
+/* Dotted grid */
+.bg-dots {
+  background-image: radial-gradient(rgba(45, 106, 79, 0.18) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Soft gradient mesh — warm sun to soil */
+.bg-mesh {
+  background-image:
+    radial-gradient(at 18% 22%, rgba(116, 198, 157, 0.22) 0px, transparent 45%),
+    radial-gradient(at 82% 12%, rgba(244, 162, 97, 0.18) 0px, transparent 42%),
+    radial-gradient(at 75% 85%, rgba(45, 106, 79, 0.16) 0px, transparent 48%);
+}
+
+/* Topographic contour lines */
+.bg-contour {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%232d6a4f' stroke-width='1' opacity='0.5'%3E%3Cpath d='M0 200 Q100 120 200 200 T400 200'/%3E%3Cpath d='M0 240 Q100 160 200 240 T400 240'/%3E%3Cpath d='M0 280 Q100 200 200 280 T400 280'/%3E%3Cpath d='M0 160 Q100 80 200 160 T400 160'/%3E%3Cpath d='M0 120 Q100 40 200 120 T400 120'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 480px 480px;
+}
+
+/* Animated gradient text */
+.text-gradient {
+  background-image: linear-gradient(110deg, var(--leaf), var(--sunset), var(--leaf));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 6s linear infinite;
+}
+
+@keyframes text-shimmer {
+  to { background-position: 200% center; }
+}
+
+/* Glow ring on hover */
+.glow-hover {
+  position: relative;
+}
+.glow-hover::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(130deg, var(--leaf), transparent 40%, var(--sunset));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.glow-hover:hover::before { opacity: 1; }
+
+/* Pause marquee on hover */
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track,
+  .text-gradient,
+  [class*="animate-"] {
+    animation: none !important;
+  }
+}
